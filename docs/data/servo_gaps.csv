@@ -1,0 +1,9 @@
+drive,servo,messages,median_ms,p99_ms,longest_ms
+short drive,1,23411,20.0,20.1,29.5
+short drive,2,23411,20.0,20.2,29.3
+short drive,3,23410,20.0,20.1,29.8
+short drive,4,23411,20.0,20.1,30.9
+main drive,1,15558,20.0,20.2,25.4
+main drive,2,15559,20.0,20.2,27.5
+main drive,3,15558,20.0,20.2,26.4
+main drive,4,15559,20.0,20.2,26.1

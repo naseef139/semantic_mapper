@@ -10,7 +10,7 @@ from visualization_msgs.msg import Marker, MarkerArray
 
 MOVING = {'person'}          # detected, but never stored on the map
 # long objects: the box centre shifts with the viewpoint, so allow a larger distance (m)
-MERGE_DIST = {'sign': 2.5, 'bench': 1.8}
+MERGE_DIST = {'sign': 2.5, 'bench': 1.8, 'stool': 0.4}     # stools often stand side by side
 
 
 # general English word list (knows nothing about this mall); used only as a bonus in the text vote
