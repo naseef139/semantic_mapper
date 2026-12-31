@@ -7,7 +7,8 @@ A mobile robot explores an unknown indoor mall on its own and, while it drives, 
 **objects** it sees: signs (with the shop name read by OCR), benches, potted plants, bins and tables,
 each with a position in the SLAM map. The map can be queried ("where is the bakery?", "which bin is nearest?").
 
-Everything runs in simulation (ROS 2 Humble, Ignition Gazebo Fortress) on one laptop with an RTX 4060.
+The main results are from simulation (ROS 2 Humble, Ignition Gazebo Fortress) on one laptop with an RTX 4060;
+a first real-robot test is described [below](#real-robot).
 This package holds the perception and mapping side; the world, robot, Nav2 setup and the frontier
 explorer are in [`mallbot_sim`](https://github.com/naseef139/semantic-mapping-robot).
 
@@ -95,7 +96,17 @@ What each fix was for, measured before and after:
 
 ![Camera coverage, run26 vs run27](docs/coverage.png)
 
+## Real robot
+
+First test on a real robot (31 Dec 2026): a 34 m drive through an indoor test area, driven by hand, recorded, and mapped afterwards. SLAM stayed
+healthy for the whole drive and the map holds 49 confirmed objects. Their positions have not been measured against
+the real room yet. Hardware tests, charts and known errors: **[docs/REAL_ROBOT.md](docs/REAL_ROBOT.md)**; tools: `real_robot/`.
+
+![Object map of the test area](docs/real_object_map.png)
+
 ## What's next
+
+- **Real robot:** measure the true object positions and score the map; repeat the drive 3-5 times.
 
 - **Final experiments (running now):** 5 autonomous runs per configuration from the same start pose,
   (a) baseline and (b) `look_around` on, reporting mean ± sd of recall, precision, position error,

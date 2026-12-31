@@ -1,0 +1,31 @@
+# TEST config for the semantic mapping recordings (not the obstacle pipeline).
+# Use through params_file:=, never together with the robot's own camera service.
+# Colour sensor is an IMX378 (no 800P). 12-31: colour 1280x720, depth 640x360, both 16:9.
+/oak:
+  ros__parameters:
+    camera:
+      i_pipeline_type: RGBD
+      i_nn_type: none
+    pipeline_gen:
+      i_enable_sync: true         # needed by i_synced below; without it the driver crashes (StereoDepth output not connected)
+    rgb:
+      i_publish_topic: true
+      i_enable_preview: false
+      i_resolution: "1080P"
+      i_set_isp_scale: true       # 1920x1080 * 2/3 = 1280x720
+      i_isp_num: 2
+      i_isp_den: 3
+      i_output_isp: true          # the 'video' output would crop instead of scale
+      i_fps: 10.0
+      i_synced: true
+    left:
+      i_fps: 10.0
+    right:
+      i_fps: 10.0
+    stereo:
+      i_align_depth: true
+      i_board_socket_id: 0
+      i_subpixel: true
+      i_width: 640
+      i_height: 360
+      i_synced: true
